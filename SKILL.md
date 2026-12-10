@@ -1,6 +1,6 @@
 ---
 name: huidu-skill
-description: 把 Agent 变成一名「灰度」风格的研报设计师。当用户需要做数据密集型报告页、AI 评测榜单、benchmark 基准页、投研报告、白皮书、数据看板、技术审计页、实验结果页、FAQ 文档页，且希望呈现「纯黑白 + 灰度数据编码 + 高密度排版 + 共享边框表格感」的极简克制风格时启用本技能——零彩色、默认不做深色模式；用 rgba(0,0,0,0.12 + 比值×0.78) 的灰度浓度编码数据强弱，超过 0.55 自动反白；13px 正文 + 1.5 行高 + 1200px 宽 + ch 单位限宽；字号越大字距越紧（负字距）；卡片组共享一个外框、内部只用单边线，永不出现双线；等宽字体只给数字并用 tabular-nums 对齐；动效只在状态变化时触发（160-240ms）。视觉参考：agentmoneybench.com。涵盖：benchmark 评测页、leaderboard 排行榜、灰度热力图、条形图表格、折叠式方法论与 FAQ、投研数据报告、A/B 实验结果陈列、中英文站点。触发词：灰度风格、灰度.skill、huidu、黑白研报、纯黑白网站、数据密集报告、benchmark 页面、评测榜单、leaderboard、热力图、研究报告网页、白皮书网页、技术审计页、实验记录、数据文档、monochrome report、grayscale heatmap、pure black and white、research document style、agentmoneybench、Plex Sans、tabular nums、density typography、negative letter spacing、shared border grid。
+description: 当用户需要做 benchmark 榜单、研报、白皮书、数据看板或技术审计页，并要求纯黑白、灰度热力图、高密度排版的研究文档风格时启用——零彩色、灰度编码数据强度、13px 正文、共享边框表格、等宽数字。参考 agentmoneybench.com。
 license: MIT
 compatibility: 纯 HTML/CSS/JS 技能，无运行时依赖；可选 CDN 字体（Google Fonts: IBM Plex Sans / IBM Plex Mono / Noto Sans SC）；兼容 Claude Skills / WorkBuddy / OpenClaw / Hermes / SkillHub。
 metadata:
