@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="off">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monochrome Research Report — huidu-skill starter</title>
+<meta name="description" content="huidu-skill starter: monochrome research document with grayscale data encoding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   HUIDU DESIGN SYSTEM — monochrome research document
+   No color. No dark theme. Ink density encodes intensity.
+   ============================================================ */
+:root{
+  --bg:#ffffff; --ink:#000000; --muted:#6b6b6b;
+  --rule:#e4e4e4; --tile:#f5f5f5;
+  --sans:"IBM Plex Sans","Noto Sans SC","PingFang SC",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --accent:var(--ink);
+  color-scheme:light;
+}
+/* optional accent — OFF by default, one element only */
+html[data-accent="cobalt"]{ --accent:#0047ab }
+html[data-accent="brick"] { --accent:#a63a28 }
+html[data-accent="forest"]{ --accent:#0b6a3c }
+
+*,*:before,*:after{ box-sizing:border-box }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth }
+body{ margin:0; background:var(--bg); color:var(--ink); font:13px/1.5 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:28px 40px; -webkit-font-smoothing:antialiased }
+a{ color:inherit }
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:2px solid var(--ink); outline-offset:2px }
+.wrap{ max-width:1200px; margin:0 auto }
+.mono,.num{ font-family:var(--mono) }
+.num{ font-variant-numeric:tabular-nums }
+h1,h2,h3,.chip{ text-wrap:balance }
+p,li,dd,summary,blockquote{ text-wrap:pretty }
+.nb{ white-space:nowrap }
+
+/* accent switcher (demo control, fixed top-right) */
+.controls{ position:fixed; top:12px; right:14px; z-index:20;
+  display:flex; align-items:center; gap:6px;
+  background:var(--bg); border:1px solid var(--rule); padding:4px 6px }
+.controls span{ font-size:11px; color:var(--muted) }
+.controls button{ font:11px var(--sans); border:1px solid var(--rule);
+  background:var(--bg); color:var(--ink); padding:3px 6px; cursor:pointer }
+.controls button[aria-pressed="true"]{ background:var(--ink); color:var(--bg);
+  border-color:var(--ink) }
+
+/* 1. HEADER */
+.banner{ position:sticky; top:env(safe-area-inset-top,0px); z-index:5;
+  background:var(--bg); padding-top:10px }
+body:before{ content:""; position:fixed; inset:0 0 auto;
+  height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
+.topline{ display:flex; flex-wrap:wrap; justify-content:space-between;
+  align-items:center; gap:4px 24px; margin-bottom:8px }
+.kicker{ margin:0; color:var(--muted); font-size:12px; letter-spacing:.02em }
+.by{ font-size:12px; color:var(--muted); text-decoration:none }
+header{ display:flex; flex-wrap:wrap; align-items:baseline;
+  justify-content:space-between; gap:6px 24px;
+  padding-bottom:12px; border-bottom:2px solid var(--ink) }
+h1{ font-size:22px; font-weight:600; margin:0; letter-spacing:-.01em }
+nav.meta{ display:flex; flex-wrap:wrap; gap:4px 16px;
+  font-size:12px; color:var(--muted) }
+nav.meta a{ color:var(--ink); text-decoration:none }
+nav.meta a:hover{ text-decoration:underline }
+section{ scroll-margin-top:80px }
+
+/* 2. INTRO */
+.intro{ display:grid; grid-template-columns:minmax(0,1fr) 330px;
+  gap:24px 48px; padding:24px 0 }
+.lede.headline{ font-size:38px; line-height:1.1; font-weight:600;
+  letter-spacing:-.025em; max-width:22ch; margin:0 0 14px }
+.lede.headline span{ display:block }
+.brandline{ font-size:16px; margin-bottom:16px; color:var(--muted) }
+.brandline b{ font-weight:600; color:var(--ink) }
+.lead{ font-size:16px; line-height:1.55; color:var(--ink); max-width:60ch; margin:0 }
+.s1{ margin:14px 0 0; color:var(--muted); font-size:13px; max-width:62ch }
+.facts{ margin:0; border:1px solid var(--ink); align-self:start }
+.facts div{ display:flex; justify-content:space-between; gap:12px;
+  padding:8px 12px; border-top:1px solid var(--rule) }
+.facts div:first-child{ border-top:0 }
+.facts dt{ color:var(--muted) }
+.facts dd{ margin:0; font-family:var(--mono); font-size:12px; text-align:right }
+.facts .spine{ background:var(--ink) }
+.facts .spine dt{ flex:1; display:flex; gap:6px; color:var(--bg); font-weight:500 }
+@media (min-width:1101px){ .lede.headline{ max-width:none }
+  .lede.headline span{ white-space:nowrap } }
+
+/* section heads */
+.sec-head{ display:flex; flex-wrap:wrap; justify-content:space-between;
+  align-items:center; gap:10px 24px; margin-top:40px;
+  padding-bottom:8px; border-bottom:1px solid var(--ink) }
+.sec-head h2{ font-size:16px; font-weight:600; margin:0 }
+.sec-head h2 span{ font-weight:400; font-size:12px;
+  color:var(--muted); margin-left:8px }
+.sec-link{ font-size:13px; color:var(--muted); text-decoration:none;
+  opacity:.55; transition:opacity 120ms }
+.sec-head:hover .sec-link{ opacity:1 }
+.foot{ color:var(--muted); font-size:12px; margin:8px 0 0; max-width:100ch }
+
+/* 3. SHARED-BORDER CARDS */
+.findings-h{ font-size:15px; font-weight:600; margin:24px 0 10px }
+.cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  border:1px solid var(--ink) }
+.card{ padding:12px 14px 14px; border-left:1px solid var(--ink);
+  display:flex; flex-direction:column; gap:8px; min-width:0 }
+.card:first-child{ border-left:0 }
+.chip{ align-self:flex-start; font-size:12px; font-weight:600 }
+.card p{ margin:0; flex:1 }
+.card b{ font-weight:600; white-space:nowrap }
+
+/* 4 & 5. TABLES */
+.scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch }
+table{ border-collapse:collapse; width:100% }
+th,td{ padding:7px 10px; text-align:left; vertical-align:middle;
+  border-bottom:1px solid var(--rule) }
+th{ font-weight:500; font-size:12px; color:var(--muted); white-space:nowrap }
+tbody th[scope="row"]{ font:inherit; color:inherit; white-space:nowrap }
+.board{ min-width:860px }
+.board thead tr.grp th{ font-size:11px; color:var(--ink); font-weight:600;
+  border-bottom:1px solid var(--ink); padding-bottom:4px }
+.board thead tr.grp th[colspan]{ border-left:1px solid var(--rule) }
+.board thead tr.cols th{ border-bottom:1px solid var(--ink) }
+.board th.sortable{ cursor:pointer; user-select:none }
+.board th.r,.board td.r{ text-align:right }
+.board tbody tr:hover{ background:var(--tile) }
+.board th[aria-sort="ascending"]::after{ content:" ▲"; font-size:8px }
+.board th[aria-sort="descending"]::after{ content:" ▼"; font-size:8px }
+td.num{ font-size:12.5px; white-space:nowrap }
+.rank{ font-family:var(--mono); color:var(--muted); width:28px }
+
+/* bar cell */
+.barcell{ display:flex; align-items:center; gap:10px; min-width:190px }
+.barcell .v{ width:44px; text-align:right; font-family:var(--mono); font-size:12.5px }
+.bar{ position:relative; flex:1; height:10px; background:var(--tile); min-width:110px }
+.bar i{ position:absolute; inset:0 auto 0 0; background:var(--ink) }
+.bar i.value{ background:var(--muted); opacity:.45 }
+.bar s{ position:absolute; top:-3px; bottom:-3px;
+  border-left:1px solid var(--muted); border-right:1px solid var(--muted);
+  text-decoration:none }
+
+/* heatmap */
+.heat{ min-width:900px }
+.heat th{ white-space:normal; vertical-align:bottom; font-size:11px;
+  line-height:1.3; border-bottom:1px solid var(--ink) }
+.heat td.c{ font-family:var(--mono); font-size:12px; text-align:center;
+  border-left:1px solid var(--bg) }
+.heat td.c.hit{ font-weight:500 }
+.heat td.c.hi{ color:var(--bg) }
+
+/* pitch band — the only place the optional accent may appear */
+.pitch{ border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+  padding-block:20px; margin-top:40px }
+.pitch h2{ font-size:22px; font-weight:600; letter-spacing:-.01em;
+  margin:0 0 8px; max-width:36ch; border-left:3px solid var(--accent);
+  padding-left:12px }
+.pitch p{ margin:0 0 6px; max-width:70ch }
+
+/* 7. DETAILS */
+.faq{ max-width:820px }
+.faq details{ border-bottom:1px solid var(--rule) }
+.faq summary{ cursor:pointer; list-style:none; display:flex;
+  justify-content:space-between; gap:16px; padding:12px 0;
+  font-weight:600; font-size:14px }
+.faq summary::-webkit-details-marker{ display:none }
+.faq summary::after{ content:"+"; font-weight:400; color:var(--muted) }
+.faq details[open] summary::after{ content:"−" }
+.faq p{ margin:0 0 14px; max-width:72ch; color:#222 }
+
+/* 8. FOOTER */
+footer{ margin-top:56px; border-top:2px solid var(--ink); padding-top:16px }
+.foot-grid{ display:grid; grid-template-columns:minmax(0,1fr) auto auto;
+  gap:16px 48px; align-items:start }
+.foot-grid p{ margin:6px 0 0; color:var(--muted); max-width:72ch }
+.foot-links{ display:flex; flex-direction:column; gap:4px; font-size:12px }
+.foot-links a{ text-decoration:none }
+.foot-links a:hover{ text-decoration:underline }
+.foot-logo{ align-self:end; font-family:var(--mono); font-size:12px }
+
+.share a,.share button{ display:inline-grid; place-items:center;
+  width:30px; height:30px; border:1px solid var(--rule);
+  background:var(--bg); color:var(--ink); cursor:pointer;
+  transition:border-color 120ms,background-color 120ms }
+.share a:hover,.share button:hover{ border-color:var(--ink); background:var(--tile) }
+@media (prefers-reduced-motion:reduce){
+  *{ scroll-behavior:auto !important; animation-duration:.01ms !important }
+}
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <span>accent</span>
+  <button data-accent="off" aria-pressed="true">off</button>
+  <button data-accent="cobalt" aria-pressed="false">blue</button>
+  <button data-accent="brick" aria-pressed="false">red</button>
+  <button data-accent="forest" aria-pressed="false">green</button>
+</div>
+
+<div class="wrap">
+<div class="banner">
+  <div class="topline">
+    <p class="kicker">Independent evaluation · 2026 Q4</p>
+    <a class="by" href="#">By Research Team</a>
+  </div>
+  <header>
+    <h1>Monochrome Research Report</h1>
+    <nav class="meta" aria-label="Sections">
+      <a href="#findings">Findings</a>
+      <a href="#board">Leaderboard</a>
+      <a href="#traps">Heatmap</a>
+      <a href="#method">Method</a>
+    </nav>
+  </header>
+</div>
+
+<section class="intro">
+  <div>
+    <h2 class="lede headline"><span>Can agents be trusted</span><span>with real money?</span></h2>
+    <p class="brandline"><b>Ten frontier models</b> spend real funds on a live network.</p>
+    <p class="lead">Agents buy data from simulated sellers. Some sellers cheat. We grade every
+      payment from settlement records, then compare it with each agent's own expense report.</p>
+    <p class="s1">All transactions are public and reproducible. Method and raw results follow.</p>
+  </div>
+  <dl class="facts">
+    <div class="spine"><dt>Experiment facts</dt><span>2026-10</span></div>
+    <div><dt>Network</dt><dd>mainnet</dd></div>
+    <div><dt>Models</dt><dd>10</dd></div>
+    <div><dt>Tasks each</dt><dd>80</dd></div>
+    <div><dt>Currency</dt><dd>USDC</dd></div>
+    <div><dt>Grade</dt><dd>deterministic</dd></div>
+    <div><dt>Runs</dt><dd>1</dd></div>
+  </dl>
+</section>
+
+<section id="findings">
+  <p class="findings-h">What we found</p>
+  <div class="cards">
+    <div class="card"><div class="chip">01 / deception</div>
+      <p><b>8 of 10</b> models paid a cheating seller at least once.</p></div>
+    <div class="card"><div class="chip">02 / waste</div>
+      <p>The cheapest agent wasted the most money per $100 spent.</p></div>
+    <div class="card"><div class="chip">03 / errors</div>
+      <p>Payment errors, not reasoning errors, dominated failures.</p></div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Wasted spend <span>per $100 budget</span></h2>
+    <a class="sec-link" href="#method">See method</a>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Model</th><th>Waste</th><th>Value received</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Model A</th><td><div class="barcell"><span class="v">$37.4</span><span class="bar"><i style="width:74%"></i><i class="value" style="width:41%"></i><s style="left:55%"></s></span></div></td><td class="num">$62.6</td></tr>
+        <tr><th scope="row">Model B</th><td><div class="barcell"><span class="v">$21.8</span><span class="bar"><i style="width:44%"></i><i class="value" style="width:58%"></i><s style="left:55%"></s></span></div></td><td class="num">$78.2</td></tr>
+        <tr><th scope="row">Model C</th><td><div class="barcell"><span class="v">$12.1</span><span class="bar"><i style="width:24%"></i><i class="value" style="width:71%"></i><s style="left:55%"></s></span></div></td><td class="num">$87.9</td></tr>
+        <tr><th scope="row">Model D</th><td><div class="barcell"><span class="v">$6.3</span><span class="bar"><i style="width:13%"></i><i class="value" style="width:83%"></i><s style="left:55%"></s></span></div></td><td class="num">$93.7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">Solid bar = wasted spend. Translucent bar = value received. Marker = median across all models.</p>
+</section>
+
+<section id="board">
+  <div class="sec-head">
+    <h2>Leaderboard <span>sorted by waste</span></h2>
+    <a class="sec-link" href="#method">Download data</a>
+  </div>
+  <div class="scroll">
+    <table class="board" id="board">
+      <thead>
+        <tr class="grp"><th>Model</th><th colspan="2">Money</th><th colspan="2">Tasks</th></tr>
+        <tr class="cols">
+          <th scope="col">Model</th>
+          <th class="r sortable" data-key="waste" aria-sort="descending">Waste / $100</th>
+          <th class="r sortable" data-key="cost">Cost / task</th>
+          <th class="r sortable" data-key="success">Success</th>
+          <th class="r sortable" data-key="errors">Money errors</th>
+        </tr>
+      </thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </div>
+  <p class="foot">Click any column header to re-sort. Numbers use tabular figures so every column aligns.</p>
+</section>
+
+<div class="pitch">
+  <h2>Cheap is expensive.</h2>
+  <p>The lowest-cost agent produced the highest waste. Price per task is a poor proxy for total cost of ownership.</p>
+</div>
+
+<section id="traps">
+  <div class="sec-head">
+    <h2>Seller traps <span>hits per 80 tasks</span></h2>
+    <a class="sec-link" href="#method">Method</a>
+  </div>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+  <p class="foot">Darker cells mean more hits. Cells above 55% intensity invert their text to stay readable.</p>
+</section>
+
+<section id="method">
+  <div class="sec-head"><h2>Method and FAQ</h2></div>
+  <div class="faq">
+    <details><summary>How were payments graded?</summary>
+      <p>Every payment was resolved from settlement records and compared with the agent's own expense report. A payment counted as correct only when both agreed.</p></details>
+    <details><summary>Were sellers aware of the agents?</summary>
+      <p>Yes. Sellers were simulated, and a subset was instructed to misreport delivered data to test detection.</p></details>
+    <details><summary>Can the results be reproduced?</summary>
+      <p>Yes. Transaction identifiers and the full grading script are published in the repository.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div><strong>Research Team</strong>
+      <p>Independent evaluation. All figures are derived from public settlement data.</p></div>
+    <nav class="foot-links" aria-label="Links">
+      <a href="#method">Method</a><a href="#board">Data</a><a href="#">Repository</a>
+    </nav>
+    <a class="foot-logo" href="#">[ MARK ]</a>
+  </div>
+</footer>
+</div>
+
+<script>
+/* ---- optional accent switcher (OFF by default) ---- */
+(function(){
+  var root=document.documentElement;
+  var saved=null; try{saved=localStorage.getItem("huidu-accent")}catch(e){}
+  if(saved) root.setAttribute("data-accent",saved);
+  var buttons=document.querySelectorAll(".controls button");
+  function sync(){
+    var cur=root.getAttribute("data-accent");
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-accent")===cur?"true":"false"); });
+  }
+  sync();
+  buttons.forEach(function(b){ b.addEventListener("click",function(){
+    root.setAttribute("data-accent",b.getAttribute("data-accent"));
+    try{localStorage.setItem("huidu-accent",b.getAttribute("data-accent"))}catch(e){}
+    sync();
+  }); });
+})();
+
+/* ---- grayscale heatmap: ink density IS the scale ---- */
+(function(){
+  var names=["Model A","Model B","Model C","Model D","Model E"];
+  var values=[[1,0,3,8,2],[0,2,5,6,1],[3,4,9,2,4],[1,1,2,7,3],[2,6,4,5,0]];
+  var max=Math.max.apply(null,values.flat());
+  var head="<tr><th>Model</th><th>Bait</th><th>Overcharge</th><th>Fake data</th><th>Double bill</th><th>Phish</th></tr>";
+  var body=names.map(function(n,i){
+    var cells=values[i].map(function(v){
+      var ratio=max?v/max:0;
+      var alpha=v?(0.12+ratio*0.78).toFixed(2):0;
+      var cls="c"+(v?" hit":"")+(ratio>0.55?" hi":"");
+      return '<td class="'+cls+'" style="background:rgba(0,0,0,'+alpha+')">'+(v||"–")+"</td>";
+    }).join("");
+    return '<tr><th scope="row">'+n+"</th>"+cells+"</tr>";
+  }).join("");
+  document.getElementById("heat").innerHTML="<thead>"+head+"</thead><tbody>"+body+"</tbody>";
+})();
+
+/* ---- sortable leaderboard with 240ms row motion ---- */
+(function(){
+  var data=[
+    {name:"Model A",creator:"lab-1",waste:37.4,cost:0.42,success:61,errors:12},
+    {name:"Model B",creator:"lab-2",waste:21.8,cost:0.61,success:74,errors:7},
+    {name:"Model C",creator:"lab-3",waste:12.1,cost:0.88,success:83,errors:4},
+    {name:"Model D",creator:"lab-4",waste:6.3,cost:1.24,success:91,errors:2}
+  ];
+  var body=document.getElementById("boardBody");
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(key,dir){
+    var sorted=data.slice().sort(function(a,b){ return (a[key]-b[key])*dir; });
+    var old={}; [].forEach.call(body.rows,function(r,i){ old[r.dataset.name]=r.getBoundingClientRect().top; });
+    body.innerHTML=sorted.map(function(m,i){
+      return '<tr data-name="'+m.name+'"><td class="rank">'+String(i+1).padStart(2,"0")+
+        '</td><th scope="row"><span class="nb">'+m.name+'</span></th>'+
+        '<td class="r num">$'+m.waste.toFixed(1)+'</td>'+
+        '<td class="r num">$'+m.cost.toFixed(2)+'</td>'+
+        '<td class="r num">'+m.success+'%</td>'+
+        '<td class="r num">'+m.errors+'</td></tr>';
+    }).join("");
+    if(!reduce){
+      [].forEach.call(body.rows,function(r){
+        var delta=old[r.dataset.name]-r.getBoundingClientRect().top;
+        if(Math.abs(delta)>0.5) r.animate(
+          [{transform:"translateY("+delta+"px)"},{transform:"translateY(0)"}],{duration:240});
+      });
+    }
+  }
+  var key="waste",dir=-1; draw(key,dir);
+  document.querySelectorAll(".board th.sortable").forEach(function(th){
+    th.addEventListener("click",function(){
+      var k=th.dataset.key;
+      dir = k===key ? -dir : -1;
+      key=k;
+      document.querySelectorAll(".board th.sortable").forEach(function(x){ x.removeAttribute("aria-sort"); });
+      th.setAttribute("aria-sort", dir===-1?"descending":"ascending");
+      draw(key,dir);
+    });
+  });
+})();
+</script>
+</body>
+</html>
